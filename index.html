@@ -209,7 +209,8 @@
 
     <nav class="nav">
       <a href="#monitor" class="active"><span>📊 Visão Executiva</span><span class="nb green">360°</span></a>
-      <a href="#decisoes"><span>🎯 Decisões</span><span class="nb" id="nav-dec-cnt">4</span></a>
+      <a href="#antes-depois"><span>✨ Antes vs. Depois</span><span class="nb green">VISUAL</span></a>
+      <a href="#decisoes"><span>🎯 Decisões</span><span class="nb" id="nav-dec-cnt">2</span></a>
       <a href="#roadmap-2027"><span>🗺️ Roadmap 2027</span><span class="nb blue">90/180/365</span></a>
       <a href="#rotina"><span>🗓️ Rotina &amp; Pilares</span><span class="nb">6 DIAS</span></a>
       <a href="#pautas"><span>📋 Pautas Editoriais</span><span class="nb blue">12</span></a>
@@ -260,6 +261,36 @@
           <div class="kpi-lbl">Publicador Supabase</div>
           <div class="kpi-val" style="color:var(--gold)" id="kpi-pub">DESLIGADO</div>
           <div class="kpi-sub">pg_cron 5 min • <code>gpf-instagram</code> + Bot DM APOIO</div>
+        </div>
+      </div>
+
+      <!-- MINI PAINEL ANTES vs. DEPOIS -->
+      <div id="antes-depois" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:18px;">
+        <div style="background:rgba(248,113,113,.06);border:1px solid rgba(248,113,113,.3);border-radius:12px;padding:14px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:13px;color:#fca5a5;">⏪ ANTES (Início do Projeto)</strong>
+            <span class="pill red">100% Manual</span>
+          </div>
+          <ul style="list-style:none;font-size:12px;color:#d1d5db;display:flex;flex-direction:column;gap:5px;">
+            <li>• @gpfshallon com 0 posts, sem Destaques e sem link na bio</li>
+            <li>• Categoria incorreta ("Marketing Agency")</li>
+            <li>• Arquivos soltos em zips e scripts presos ao Linux antigo</li>
+            <li>• Vídeo de Xadrez com 73 MB (rejeitado pelo limite de 50 MB)</li>
+            <li>• Sem painel de controle ou resumo executivo por e-mail</li>
+          </ul>
+        </div>
+        <div style="background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.38);border-radius:12px;padding:14px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:13px;color:#4ade80;">🚀 DEPOIS (Ecossistema 360° Ativo)</strong>
+            <span class="pill green">R$ 0/mês • PWA Online</span>
+          </div>
+          <ul style="list-style:none;font-size:12px;color:#d1d5db;display:flex;flex-direction:column;gap:5px;">
+            <li>• Dashboard 360° + Página Doar + Hub unificados no GitHub Pages</li>
+            <li>• 12 peças pré-aprovadas com carrosséis interativos e capas de vídeo</li>
+            <li>• Reel de Xadrez comprimido (73 MB → 27 MB) pronto pro Supabase</li>
+            <li>• 35 scripts adaptados pro Mac + Triagem automática anti-proibidas</li>
+            <li>• Resumo Executivo pronto p/ <code>dvizions.prod@gmail.com</code></li>
+          </ul>
         </div>
       </div>
 
@@ -361,6 +392,7 @@
           <h3>🗓️ Rotina Semanal &amp; 4 Pilares Editoriais</h3>
           <div class="sec-sub">Baseado em <code>rotina_semanal.csv</code> e <code>pilares.csv</code> do pacote GPF</div>
         </div>
+        <button class="btn btn-gold" onclick="copyCommercialSummary()">📤 Copiar Sumário p/ Diretor Comercial</button>
       </div>
 
       <div class="week-box" style="margin-bottom:14px;">
@@ -559,7 +591,39 @@
     }
 
     function getApproved() {
-      return JSON.parse(localStorage.getItem(APP_KEY) || '{}');
+      const saved = localStorage.getItem(APP_KEY);
+      if (saved) return JSON.parse(saved);
+      // Lote inicial pré-aprovado pelo Henrique
+      const pre = {};
+      allItems.forEach(i => { pre[i.id] = true; });
+      return pre;
+    }
+
+    function copyCommercialSummary() {
+      const txt = [
+        'SUMÁRIO EXECUTIVO — GPF APARECIDA SHALLON (@gpfshallon)',
+        'Instituto Global da Paz • Aparecida de Goiânia',
+        '',
+        '1. ROTINA SEMANAL DE CONTEÚDO',
+        '- Segunda: Planejamento e revisão dos 2 posts da semana (Henrique)',
+        '- Terça: Publicação Post 1 (Carrossel ou Reels — IG + TikTok)',
+        '- Quarta e Quinta: Captação de fotos/vídeos nos treinos (somente autorizados)',
+        '- Sexta: Publicação Post 2 (Carrossel ou Reels + Shorts)',
+        '- Sábado e Domingo: Stories ao vivo dos treinos e eventos + envio para pasta compartilhada',
+        '',
+        '2. 4 PILARES EDITORIAIS',
+        '- Histórias de transformação (impacto do esporte na vida dos alunos e famílias)',
+        '- Dicas e saúde (alongamentos, fundamentos e cuidados básicos)',
+        '- Bastidores e rotina (preparação dos treinos e equipe)',
+        '- Valores e conquistas (disciplina, trabalho em equipe, medalhas e eventos)',
+        '',
+        '3. CAPTAÇÃO & LINKS OFICIAIS',
+        '- Monitor 360° Online: https://creatorstudiobox.github.io/gpf-shallon-360/',
+        '- Página Doar: https://creatorstudiobox.github.io/gpf-shallon-360/codigo/doar/page.html',
+        '- APOIA.se (a partir de R$ 20): https://apoia.se/projetoesportivosshallonaparecida',
+        '- CTA Oficial: "Comenta APOIO" (disparo automático no Direct)'
+      ].join('\\n');
+      navigator.clipboard.writeText(txt).then(() => alert('Sumário para o Diretor Comercial copiado! Basta colar no WhatsApp ou E-mail.'));
     }
 
     function toggleApprove(id) {
