@@ -1,0 +1,15 @@
+{
+  "name": "GPF Aparecida Shallon — Monitor 360°",
+  "short_name": "GPF 360°",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090a0e",
+  "theme_color": "#2C318F",
+  "icons": [
+    {
+      "src": "materiais/perfil/foto-de-perfil-gpfshallon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

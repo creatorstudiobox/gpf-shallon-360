@@ -1,0 +1,219 @@
+{
+  "items": [
+    {
+      "id": "reel-xadrez-v2",
+      "tipo": "reels",
+      "tag": "REELS",
+      "title": "Torneio de Xadrez GPF (v2)",
+      "sub": "Vídeo MP4 pronto • @gpfshallon",
+      "media": "materiais/reels/reel-torneio-xadrez-GPF-v2-web.mp4",
+      "is_video": true,
+      "caption": "Disciplina, concentração e futuro no tabuleiro. 💙💛 Comenta APOIO para receber o link e fortalecer o GPF Aparecida Shallon!"
+    },
+    {
+      "id": "reel-cerrado-cinema",
+      "tipo": "reels",
+      "tag": "REELS 3D",
+      "title": "Cerrado: Berço das Águas (Cinema)",
+      "sub": "Animação 3D • Meio Ambiente",
+      "media": "materiais/animacoes/reels-3d/cerrado-berco-das-aguas-cinema.mp4",
+      "poster": "materiais/animacoes/reels-3d/cerrado-berco-das-aguas-cinema-capa.jpg",
+      "is_video": true,
+      "caption": "elevenlabs.io — O Cerrado é o berço das águas do Brasil. Conheça o trabalho socioambiental do GPF Aparecida Shallon. Comenta APOIO!"
+    },
+    {
+      "id": "reel-cerrado-blocos",
+      "tipo": "reels",
+      "tag": "REELS 3D",
+      "title": "Cerrado: Berço das Águas (Blocos)",
+      "sub": "Animação 3D • Versão Blocos",
+      "media": "materiais/animacoes/reels-3d/cerrado-berco-das-aguas-blocos.mp4",
+      "poster": "materiais/animacoes/reels-3d/cerrado-berco-das-aguas-blocos-capa.jpg",
+      "is_video": true,
+      "caption": "elevenlabs.io — Cada gota e cada jovem importam. Comenta APOIO para apoiar o GPF Aparecida Shallon a partir de R$ 20."
+    },
+    {
+      "id": "destaque-previa",
+      "tipo": "destaques",
+      "tag": "DESTAQUES",
+      "title": "Prévia Completa dos Destaques IG",
+      "sub": "Sobre Nós · Doar · Contato",
+      "media": "materiais/destaques/previa-destaques.png",
+      "is_video": false,
+      "download": "materiais/destaques/capas_destaques_GPF.zip",
+      "caption": "Kit de capas oficiais dos Destaques do @gpfshallon nas cores #2C318F e #FEC516."
+    },
+    {
+      "id": "destaque-doar",
+      "tipo": "destaques",
+      "tag": "DESTAQUE",
+      "title": "Story Fixado — Como Doar (APOIA.se)",
+      "sub": "Card institucional • Doações a partir de R$ 20",
+      "media": "materiais/destaques/msg-doar.png",
+      "is_video": false,
+      "download": "materiais/destaques/stories_destaques_GPF.zip",
+      "caption": "Apoie o GPF Aparecida Shallon em https://apoia.se/projetoesportivosshallonaparecida"
+    },
+    {
+      "id": "destaque-sobre",
+      "tipo": "destaques",
+      "tag": "DESTAQUE",
+      "title": "Story Fixado — Sobre Nós",
+      "sub": "Instituto Global da Paz • Aparecida de Goiânia",
+      "media": "materiais/destaques/msg-sobre-nos.png",
+      "is_video": false,
+      "download": "materiais/destaques/stories_destaques_GPF.zip",
+      "caption": "Conheça a história e o impacto social do GPF Aparecida Shallon."
+    },
+    {
+      "id": "natal-feed",
+      "tipo": "imagem",
+      "tag": "POSTER FEED",
+      "title": "Poster Natal GPF — Feed",
+      "sub": "Arte pronta • Feed 4:5",
+      "media": "materiais/natal/poster-natal-GPF-feed.png",
+      "is_video": false,
+      "caption": "Natal solidário no GPF Aparecida Shallon! 💙💛 Comenta APOIO para transformar o futuro das nossas crianças pelo esporte."
+    },
+    {
+      "id": "natal-volei",
+      "tipo": "imagem",
+      "tag": "POSTER FEED",
+      "title": "Poster Natal GPF — Vôlei",
+      "sub": "Arte pronta • Modalidade Vôlei",
+      "media": "materiais/natal/poster-natal-GPF-volei-feed.png",
+      "is_video": false,
+      "caption": "Espírito de equipe dentro e fora de quadra. Comenta APOIO e faça parte do GPF Aparecida Shallon!"
+    },
+    {
+      "id": "natal-stories-anim",
+      "tipo": "stories",
+      "tag": "STORIES",
+      "title": "Stories Natal GPF Animado (c/ Música)",
+      "sub": "Vídeo vertical 9:16 pronto",
+      "media": "materiais/natal/stories-natal-GPF-animado-musica.mp4",
+      "is_video": true,
+      "caption": "Stories animado de Natal para @gpfshallon com link do APOIA.se."
+    },
+    {
+      "id": "perfil-oficial",
+      "tipo": "destaques",
+      "tag": "PERFIL",
+      "title": "Foto de Perfil Oficial @gpfshallon",
+      "sub": "Logo oficial • Padrão Inter + #2C318F / #FEC516",
+      "media": "materiais/perfil/foto-de-perfil-gpfshallon.png",
+      "is_video": false,
+      "caption": "Foto de perfil oficial do Instagram @gpfshallon."
+    }
+  ],
+  "pautas": [
+    {
+      "id": "P1",
+      "titulo": "Para onde vai cada real doado",
+      "pilar": "Valores e conquistas",
+      "formato": "Carrossel",
+      "referencia": "Critérios do Prêmio Melhores ONGs (transparência e gestão)",
+      "por_que": "Quem doa quer ver o dinheiro virando treino. Transparência é o que mais pesa no prêmio.",
+      "roteiro": "1. Capa: “Para onde vai cada real” · 2. Equipe e professores · 3. Lanche dos sábados · 4. Transporte das crianças · 5. Materiais · 6. Comenta APOIO"
+    },
+    {
+      "id": "P2",
+      "titulo": "Seja padrinho ou madrinha de um aluno",
+      "pilar": "Valores e conquistas",
+      "formato": "Vídeo",
+      "referencia": "Campanha Padrinho e Madrinha do Instituto Superação",
+      "por_que": "Doação mensal com nome próprio cria vínculo e é mais estável do que doação avulsa.",
+      "roteiro": "Gancho: “R$ 200 pagam o lanche de 40 crianças em um sábado” · o que o valor paga · depoimento curto · Comenta APOIO"
+    },
+    {
+      "id": "P3",
+      "titulo": "O GPF em números",
+      "pilar": "Valores e conquistas",
+      "formato": "Carrossel",
+      "referencia": "Relatórios de impacto de ONGs premiadas",
+      "por_que": "Números concretos geram confiança: crianças atendidas, treinos, frequência escolar.",
+      "roteiro": "1. Capa: 90% na escola · 2. 85% de presença nos treinos · 3. 100% em movimento toda semana · 4. Como medimos · 5. Próxima prestação de contas · 6. Comenta APOIO"
+    },
+    {
+      "id": "P4",
+      "titulo": "Aqui só treina quem está na escola",
+      "pilar": "Histórias de transformação",
+      "formato": "Carrossel",
+      "referencia": "Foco em educação das ONGs de esporte premiadas",
+      "por_que": "Regra própria do GPF (boletim bimestral) que mostra que o esporte puxa a escola.",
+      "roteiro": "1. Capa: “Sem boletim, sem treino?” · 2. A regra · 3. Por que ela existe · 4. A meta: 80% com frequência escolar acima de 90% · 5. Como a escola e o GPF conversam"
+    },
+    {
+      "id": "P5",
+      "titulo": "12 anos de projeto: quem começou tudo",
+      "pilar": "Bastidores e rotina",
+      "formato": "Vídeo",
+      "referencia": "ONGs premiadas mostram suas lideranças",
+      "por_que": "Rosto e história de quem fundou dá credibilidade e emociona.",
+      "roteiro": "Gancho: “Há mais de 12 anos, um professor…” · como começou · a pausa na pandemia · o CNPJ · o sonho para os próximos anos"
+    },
+    {
+      "id": "P6",
+      "titulo": "Sábado é de toda a comunidade",
+      "pilar": "Bastidores e rotina",
+      "formato": "Carrossel",
+      "referencia": "Walking Football Brasil (esporte para todas as idades)",
+      "por_que": "Mostrar pais, avós e vizinhos jogando amplia o público e o apoio local.",
+      "roteiro": "1. Capa: “Sábado é dia de todo mundo” · 2 a 4. Fotos de famílias jogando · 5. Convite com horário e endereço"
+    },
+    {
+      "id": "P7",
+      "titulo": "Seja parceiro do GPF",
+      "pilar": "Bastidores e rotina",
+      "formato": "Carrossel",
+      "referencia": "Agradecimento público a patrocinadores (Walking Football e Mapfre)",
+      "por_que": "Mostrar o que cada valor compra deixa fácil para uma empresa decidir apoiar.",
+      "roteiro": "1. Capa: “Sua empresa pode entrar em quadra com a gente” · 2. R$ 200: um kit de treino · 3. R$ 350: a van de 20 crianças por uma semana · 4. R$ 500: redes do gol de futsal · 5. Convite para chamar no direct"
+    },
+    {
+      "id": "P8",
+      "titulo": "Plantadores de Água: o GPF também cuida do planeta",
+      "pilar": "Valores e conquistas",
+      "formato": "Carrossel",
+      "referencia": "Onçafari e Reforamar (meio ambiente e desenvolvimento local)",
+      "por_que": "Ação ambiental com os alunos mostra formação cidadã além do esporte.",
+      "roteiro": "1. Capa · 2 a 4. Fotos do plantio · 5. O que as crianças aprenderam · 6. Comenta APOIO"
+    },
+    {
+      "id": "P9",
+      "titulo": "5 Objetivos da ONU que o GPF ajuda a cumprir",
+      "pilar": "Valores e conquistas",
+      "formato": "Carrossel",
+      "referencia": "Alinhamento aos ODS usado por ONGs certificadas",
+      "por_que": "Linguagem que empresas e editais reconhecem: saúde, educação, igualdade de gênero, menos desigualdade e paz.",
+      "roteiro": "1. Capa · 2 a 6. Um ODS por slide com exemplo do GPF · 7. Comenta APOIO"
+    },
+    {
+      "id": "P10",
+      "titulo": "Xadrez também é esporte",
+      "pilar": "Dicas e saúde",
+      "formato": "Carrossel",
+      "referencia": "Variedade de modalidades nas ONGs de esporte",
+      "por_que": "Mostra concentração, paciência e raciocínio: um lado do projeto que pouca gente conhece.",
+      "roteiro": "1. Capa · 2. Concentração · 3. Planejamento · 4. Saber perder · 5. Foto da turma jogando"
+    },
+    {
+      "id": "P11",
+      "titulo": "Ajude a vestir o time",
+      "pilar": "Valores e conquistas",
+      "formato": "Vídeo",
+      "referencia": "Campanhas com meta concreta das ONGs premiadas",
+      "por_que": "Meta clara e visível (uniforme novo) converte mais do que um pedido genérico.",
+      "roteiro": "Gancho: o uniforme novo em 3D girando · o que o uniforme representa para a turma · meta no Apoia.se · Comenta APOIO"
+    },
+    {
+      "id": "P12",
+      "titulo": "Pergunta da semana",
+      "pilar": "Bastidores e rotina",
+      "formato": "Stories",
+      "referencia": "Estratégias de engajamento das ONGs com mais seguidores",
+      "por_que": "Enquete e caixinha de perguntas aumentam o alcance dos posts seguintes.",
+      "roteiro": "Enquete: “Qual esporte você quer ver no GPF?” · caixinha: “Mande uma mensagem para os alunos”"
+    }
+  ]
+}

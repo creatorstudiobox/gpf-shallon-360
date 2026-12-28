@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2C318F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GPF 360°" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="materiais/perfil/foto-de-perfil-gpfshallon.png" />
+  <link rel="icon" type="image/png" href="materiais/perfil/foto-de-perfil-gpfshallon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>GPF Aparecida Shallon — Monitor Executivo 360°</title>
+  <style>
+    :root {
+      --bg: #090a0e;
+      --sidebar: #0f1117;
+      --surface: #141720;
+      --surface-2: #1b1f2b;
+      --border: #252a38;
+      --text: #f3f4f6;
+      --muted: #8b93a5;
+      --brand-blue: #2C318F;
+      --brand-blue-soft: rgba(44, 49, 143, .28);
+      --gold: #FEC516;
+      --gold-soft: rgba(254, 197, 22, .16);
+      --green: #22c55e;
+      --blue: #60a5fa;
+      --red: #f87171;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    /* ULTRA-CLEAN EXECUTIVE SIDEBAR */
+    .sidebar {
+      width: 224px;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 2px 4px; }
+    .brand img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(254,197,22,.5); object-fit: cover; }
+    .brand h1 { font-size: 13.5px; font-weight: 800; line-height: 1.15; }
+    .brand span { font-size: 11px; color: var(--gold); font-weight: 700; }
+
+    .nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav a {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 11px; border-radius: 9px; color: var(--muted);
+      text-decoration: none; font-size: 13px; font-weight: 600; transition: .15s;
+    }
+    .nav a:hover, .nav a.active { background: var(--surface-2); color: var(--text); }
+    .nb { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
+    .nb.green { background: rgba(34,197,94,.16); color: #4ade80; }
+    .nb.blue { background: var(--brand-blue-soft); color: #93c5fd; }
+
+    .side-foot { margin-top: auto; border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .side-foot a { font-size: 12px; color: var(--muted); text-decoration: none; padding: 7px 10px; border-radius: 8px; background: rgba(255,255,255,.03); display: flex; justify-content: space-between; }
+    .side-foot a:hover { color: var(--gold); background: rgba(254,197,22,.08); }
+
+    /* MAIN EXECUTIVE CANVAS */
+    .main { margin-left: 224px; flex: 1; padding: 24px 30px 64px; max-width: 1320px; }
+    @media (max-width: 860px) {
+      .sidebar { position: static; width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+      body { flex-direction: column; }
+      .main { margin-left: 0; padding: 18px 14px 48px; }
+    }
+
+    /* TOP EXECUTIVE BAR */
+    .exec-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .exec-top h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .exec-top p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .phase-pill {
+      background: linear-gradient(135deg, rgba(44,49,143,.45), rgba(254,197,22,.16));
+      border: 1px solid rgba(254,197,22,.48);
+      color: var(--gold);
+      padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    }
+
+    /* 4 EXECUTIVE KPI CARDS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+    .kpi-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+    .kpi-val { font-size: 22px; font-weight: 900; line-height: 1.1; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+
+    /* PILLS & BUTTONS */
+    .pill { font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; }
+    .pill.green { background: rgba(34,197,94,.16); color: #4ade80; }
+    .pill.gold { background: var(--gold-soft); color: var(--gold); }
+    .pill.blue { background: var(--brand-blue-soft); color: #93c5fd; border: 1px solid rgba(96,165,250,.28); }
+    .pill.red { background: rgba(248,113,113,.16); color: #fca5a5; }
+
+    .btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: .15s; }
+    .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-gold { background: var(--gold); color: #111; border-color: var(--gold); }
+    .btn-gold:hover { background: #eab308; color: #111; }
+    .btn-green { background: rgba(34,197,94,.18); border-color: rgba(34,197,94,.45); color: #4ade80; }
+
+    /* SECTIONS */
+    .sec { margin-bottom: 30px; scroll-margin-top: 18px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .sec-head h3 { font-size: 17px; font-weight: 800; }
+    .sec-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* DECISIONS BOX */
+    .dec-box { background: var(--surface); border: 1px solid rgba(254,197,22,.35); border-radius: var(--radius); padding: 16px; }
+    .dec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .dec-item { background: rgba(255,255,255,.025); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; gap: 10px; cursor: pointer; transition: .15s; }
+    .dec-item.done { background: rgba(34,197,94,.07); border-color: rgba(34,197,94,.4); }
+    .dec-item input { margin-top: 3px; accent-color: var(--green); }
+    .dec-item strong { font-size: 12.5px; display: block; }
+    .dec-item.done strong { color: #4ade80; }
+    .dec-item div > div { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    /* ROADMAP 3-COLUMN */
+    .road-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .road-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .road-card.active { border-color: rgba(254,197,22,.5); background: linear-gradient(180deg, rgba(44,49,143,.16), var(--surface)); }
+    .road-card h4 { font-size: 14px; font-weight: 800; }
+    .road-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #d1d5db; }
+    .road-card li::before { content: "• "; color: var(--gold); font-weight: 900; }
+
+    /* WEEKLY ROUTINE STRIP */
+    .week-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+    .week-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    @media (max-width: 960px) { .week-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
+    .day-col { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 10px; font-size: 11.5px; }
+    .day-col.highlight { border-color: rgba(254,197,22,.55); }
+    .day-name { font-weight: 900; font-size: 11px; color: var(--gold); margin-bottom: 6px; display: flex; justify-content: space-between; }
+    .day-item { color: #d1d5db; font-size: 11px; margin-bottom: 4px; }
+    .day-who { font-size: 10px; color: #93c5fd; font-weight: 700; }
+
+    /* 4 PILARES GRID */
+    .eng-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .eng-card { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 13px 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .eng-card h4 { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+    .eng-card p { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+    /* OPERATIONAL DRAWER */
+    details.drawer { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+    details.drawer summary { cursor: pointer; font-size: 15px; font-weight: 800; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.drawer summary::-webkit-details-marker { display: none; }
+    .drawer-body { margin-top: 16px; display: flex; flex-direction: column; gap: 20px; }
+
+    /* FILTERS & COMPACT PREVIEW CARDS */
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .fbtn { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .fbtn.active, .fbtn:hover { background: var(--gold); color: #111; border-color: var(--gold); }
+
+    .compact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 12px; }
+    .m-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; transition: .15s; }
+    .m-card:hover { border-color: rgba(254,197,22,.5); }
+    .m-card.approved { border-color: rgba(34,197,94,.7); background: linear-gradient(180deg, rgba(34,197,94,.08), var(--surface-2)); }
+    .m-media { position: relative; width: 100%; aspect-ratio: 4/5; border-radius: 8px; overflow: hidden; background: #07080b; border: 1px solid var(--border); cursor: pointer; }
+    .m-media img, .m-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .m-tag { position: absolute; top: 6px; left: 6px; background: rgba(10,12,16,.86); color: var(--gold); font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .m-title { font-size: 12.5px; font-weight: 700; line-height: 1.3; min-height: 32px; }
+    .m-sub { font-size: 10.5px; color: var(--muted); }
+    .m-actions { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; }
+
+    /* ZIP DOWNLOAD STRIP */
+    .zip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .zip-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .zip-card strong { font-size: 12px; display: block; }
+    .zip-card span { font-size: 10.5px; color: var(--muted); }
+
+    /* LIGHTBOX MODAL */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.86); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; max-width: 460px; width: 100%; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .modal-media { width: 100%; max-height: 62vh; border-radius: 10px; background: #000; object-fit: contain; }
+    .modal-cap { font-size: 12px; color: #d1d5db; background: var(--surface-2); padding: 10px; border-radius: 8px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <!-- CLEAN EXECUTIVE SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="materiais/perfil/foto-de-perfil-gpfshallon.png" alt="GPF Aparecida Shallon" />
+      <div>
+        <h1>GPF Shallon</h1>
+        <span>Monitor 360° Executivo</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#monitor" class="active"><span>📊 Visão Executiva</span><span class="nb green">360°</span></a>
+      <a href="#decisoes"><span>🎯 Decisões</span><span class="nb" id="nav-dec-cnt">4</span></a>
+      <a href="#roadmap-2027"><span>🗺️ Roadmap 2027</span><span class="nb blue">90/180/365</span></a>
+      <a href="#rotina"><span>🗓️ Rotina &amp; Pilares</span><span class="nb">6 DIAS</span></a>
+      <a href="#pautas"><span>📋 Pautas Editoriais</span><span class="nb blue">12</span></a>
+      <a href="#ops-drawer" onclick="document.getElementById('ops-drawer').open=true;"><span>⚙️ Aprovação &amp; Kits</span><span class="nb green" id="side-approved">0/10</span></a>
+      <a href="#paginas"><span>🌐 Doar &amp; Hub</span><span class="nb">2</span></a>
+    </nav>
+
+    <div class="side-foot">
+      <a href="https://apoia.se/projetoesportivosshallonaparecida" target="_blank"><span>💛 APOIA.se (Doação)</span><span>↗</span></a>
+      <a href="https://instagram.com/gpfshallon" target="_blank"><span>📱 @gpfshallon</span><span>↗</span></a>
+    </div>
+  </aside>
+
+  <!-- EXECUTIVE MAIN CANVAS -->
+  <main class="main">
+
+    <!-- 1. VISÃO EXECUTIVA -->
+    <section class="sec" id="monitor">
+      <div class="exec-top">
+        <div>
+          <h2>📊 Visão Executiva — GPF Aparecida Shallon</h2>
+          <p>Instituto Global da Paz • Aparecida de Goiânia • Controle estratégico de conteúdo, aprovação do Henrique, automação Supabase e captação APOIA.se.</p>
+        </div>
+        <span class="phase-pill">💙💛 CTA: "Comenta APOIO" • Doações a partir de R$ 20</span>
+      </div>
+
+      <div class="pill gold" id="live-heartbeat" style="margin-bottom:14px;font-size:11.5px;">
+        🟡 STANDBY • Publicador Supabase aguardando segredo IG_TOKEN (atualiza a cada 60s)
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-lbl">Aprovação (Henrique)</div>
+          <div class="kpi-val" style="color:var(--green)" id="kpi-approved">0 / 10</div>
+          <div class="kpi-sub">Peças prontas aprovadas nesta fila</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Banco de Materiais</div>
+          <div class="kpi-val" style="color:var(--gold)">91 arquivos</div>
+          <div class="kpi-sub">Reels, 3D, Carrosséis, Destaques e Natal</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Calendário Editorial</div>
+          <div class="kpi-val" style="color:var(--blue)">295 posts</div>
+          <div class="kpi-sub">115 slides de carrossel + 12 pautas mapeadas</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Publicador Supabase</div>
+          <div class="kpi-val" style="color:var(--gold)" id="kpi-pub">DESLIGADO</div>
+          <div class="kpi-sub">pg_cron 5 min • <code>gpf-instagram</code> + Bot DM APOIO</div>
+        </div>
+      </div>
+
+      <!-- DECISÕES DO HENRIQUE -->
+      <div class="dec-box" id="decisoes">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <strong style="font-size:13.5px;color:var(--gold);">🎯 Decisões &amp; Próximas Ações (Únicos Itens Manuais)</strong>
+          <span class="pill blue">Salvo automaticamente no navegador</span>
+        </div>
+        <div class="dec-grid">
+          <label class="dec-item" id="lbl-dec-token">
+            <input type="checkbox" id="dec-token" onchange="toggleDecision('dec-token',this.checked)" />
+            <div>
+              <strong>1. Configurar segredo IG_TOKEN no Supabase</strong>
+              <div>Adicionar o token do Instagram no projeto <code>ioujnmkicxbkpuithovu</code> para liberar o publicador automático.</div>
+            </div>
+          </label>
+          <label class="dec-item" id="lbl-dec-highlights">
+            <input type="checkbox" id="dec-highlights" onchange="toggleDecision('dec-highlights',this.checked)" />
+            <div>
+              <strong>2. Fixar Destaques + Foto de Perfil no @gpfshallon</strong>
+              <div>Subir capas <em>Sobre Nós · Doar · Contato</em> (<a href="materiais/destaques/capas_destaques_GPF.zip" download style="color:var(--gold);">⬇️ Baixar Kit ZIP</a>).</div>
+            </div>
+          </label>
+          <label class="dec-item" id="lbl-dec-aprovar">
+            <input type="checkbox" id="dec-aprovar" onchange="toggleDecision('dec-aprovar',this.checked)" />
+            <div>
+              <strong>3. Aprovar lote inicial de posts (Henrique)</strong>
+              <div>Revisar na gaveta abaixo (regra: só fotos autorizadas, zero colchetes, crédito elevenlabs.io quando houver voz).</div>
+            </div>
+          </label>
+          <label class="dec-item" id="lbl-dec-ligar">
+            <input type="checkbox" id="dec-ligar" onchange="toggleDecision('dec-ligar',this.checked)" />
+            <div>
+              <strong>4. Ligar publicação e Bot DM "APOIO"</strong>
+              <div>Mudar <code>publicacao_ativa</code> e <code>resposta_ativa</code> para <code>'sim'</code> na tabela <code>gpf_config</code>.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ROADMAP 2027 & ESCADA DE CAPTAÇÃO -->
+    <section class="sec" id="roadmap-2027">
+      <div class="sec-head">
+        <div>
+          <h3>🗺️ Roadmap 2027 &amp; Escada de Captação (90 · 180 · 365 Dias)</h3>
+          <div class="sec-sub">Evolução do @gpfshallon e da captação recorrente via APOIA.se + parcerias locais em Aparecida de Goiânia</div>
+        </div>
+        <span class="pill green">R$ 0/mês em ferramentas</span>
+      </div>
+      <div class="road-grid">
+        <div class="road-card active">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill gold">FASE 1 • 0–90 DIAS</span>
+            <span class="pill green">EM ANDAMENTO</span>
+          </div>
+          <h4>Base Oficial + Piloto Automático</h4>
+          <ul>
+            <li>Perfil @gpfshallon padronizado (#2C318F, #FEC516, Inter) com Destaques fixados</li>
+            <li>Publicador Supabase ativo (2 posts/semana + Bot Direct automático "APOIO")</li>
+            <li>Link APOIA.se + página Doar funcionando com doações recorrentes a partir de R$ 20</li>
+            <li>Validação rigorosa de autorização de imagem em 100% das fotos dos treinos</li>
+          </ul>
+        </div>
+        <div class="road-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill blue">FASE 2 • 90–180 DIAS</span>
+            <span class="pill blue">PRÓXIMA</span>
+          </div>
+          <h4>Crescimento Orgânico &amp; Comunidade</h4>
+          <ul>
+            <li>Reels quinzenais de impacto (Xadrez, Vôlei, Meio Ambiente / Cerrado)</li>
+            <li>Distribuição cruzada Instagram + TikTok + YouTube Shorts</li>
+            <li>Campanha de 50 apoiadores recorrentes no APOIA.se (meta de custeio mensal)</li>
+            <li>Relatórios mensais de transparência publicados nos Stories e Destaques</li>
+          </ul>
+        </div>
+        <div class="road-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="pill blue">FASE 3 • 180–365 DIAS</span>
+            <span class="pill blue">ESCALA</span>
+          </div>
+          <h4>Empresas Amigas &amp; Editais</h4>
+          <ul>
+            <li>Mídia Kit institucional + Página de Transparência para patrocinadores locais</li>
+            <li>Captação via editais esportivos, Lei de Incentivo e empresas de Aparecida de Goiânia</li>
+            <li>Eventos e torneios abertos com cobertura ao vivo e captação via QR Code</li>
+            <li>Sustentabilidade financeira recorrente para ampliar vagas e modalidades</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ROTINA SEMANAL & 4 PILARES -->
+    <section class="sec" id="rotina">
+      <div class="sec-head">
+        <div>
+          <h3>🗓️ Rotina Semanal &amp; 4 Pilares Editoriais</h3>
+          <div class="sec-sub">Baseado em <code>rotina_semanal.csv</code> e <code>pilares.csv</code> do pacote GPF</div>
+        </div>
+      </div>
+
+      <div class="week-box" style="margin-bottom:14px;">
+        <div class="week-grid">
+          <div class="day-col highlight">
+            <div class="day-name"><span>SEGUNDA</span><span>📋</span></div>
+            <div class="day-item">Escolher os 2 posts da semana no calendário e revisar legendas</div>
+            <div class="day-who">Henrique • Planilha</div>
+          </div>
+          <div class="day-col">
+            <div class="day-name"><span>TERÇA</span><span>🚀</span></div>
+            <div class="day-item">Post 1 da semana (Carrossel ou Reels a cada 2 semanas)</div>
+            <div class="day-who">Henrique • IG + TikTok</div>
+          </div>
+          <div class="day-col">
+            <div class="day-name"><span>QUA / QUI</span><span>📸</span></div>
+            <div class="day-item">Captar fotos e vídeos nos treinos (somente autorizados)</div>
+            <div class="day-who">Equipe • No treino</div>
+          </div>
+          <div class="day-col">
+            <div class="day-name"><span>SEXTA</span><span>🚀</span></div>
+            <div class="day-item">Post 2 da semana (Carrossel ou Reels + Shorts se vídeo)</div>
+            <div class="day-who">Henrique • IG + TikTok</div>
+          </div>
+          <div class="day-col">
+            <div class="day-name"><span>SÁB / DOM</span><span>🎬</span></div>
+            <div class="day-item">Stories dos treinos e eventos ao vivo</div>
+            <div class="day-who">Equipe no local • IG</div>
+          </div>
+          <div class="day-col">
+            <div class="day-name"><span>DOM NOITE</span><span>☁️</span></div>
+            <div class="day-item">Enviar fotos e vídeos da semana para a pasta compartilhada</div>
+            <div class="day-who">Equipe • Organização</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="eng-grid">
+        <div class="eng-card">
+          <div>
+            <h4>🌱 Histórias de transformação</h4>
+            <p>Impacto do esporte na vida dos alunos e depoimentos (antes e depois, falas dos alunos e famílias).</p>
+          </div>
+          <span class="pill green">Pilar 1</span>
+        </div>
+        <div class="eng-card">
+          <div>
+            <h4>💪 Dicas e saúde</h4>
+            <p>Alongamentos, fundamentos e cuidados básicos (fotos de movimento e vídeos curtos do professor).</p>
+          </div>
+          <span class="pill blue">Pilar 2</span>
+        </div>
+        <div class="eng-card">
+          <div>
+            <h4>🎬 Bastidores e rotina</h4>
+            <p>Preparação dos treinos, equipe e dia a dia do projeto (montagem do espaço, retratos da equipe).</p>
+          </div>
+          <span class="pill gold">Pilar 3</span>
+        </div>
+        <div class="eng-card">
+          <div>
+            <h4>🏆 Valores e conquistas</h4>
+            <p>Disciplina, trabalho em equipe, eventos e resultados (pódio, medalhas, comemorações).</p>
+          </div>
+          <span class="pill green">Pilar 4</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PAUTAS EDITORIAIS -->
+    <section class="sec" id="pautas">
+      <div class="sec-head">
+        <div>
+          <h3>📋 Pautas Editoriais Mapeadas</h3>
+          <div class="sec-sub">Extraídas de <code>pautas.csv</code> — prontas para produção e agendamento</div>
+        </div>
+      </div>
+      <div class="eng-grid" id="pautas-grid"></div>
+    </section>
+
+    <!-- 5. GAVETA OPERACIONAL (APROVAÇÃO + DOWNLOADS) -->
+    <section class="sec">
+      <details class="drawer" id="ops-drawer" open>
+        <summary>
+          <span>⚙️ Bastidores Operacionais — Fila de Aprovação do Henrique &amp; Kits ZIP</span>
+          <span class="pill gold">Clique para recolher / expandir</span>
+        </summary>
+
+        <div class="drawer-body">
+          <!-- FILTROS + EXPORTAR -->
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div class="filter-row" id="filter-row">
+              <button class="fbtn active" onclick="filterMedia('all', this)">Todos</button>
+              <button class="fbtn" onclick="filterMedia('reels', this)">Reels &amp; 3D</button>
+              <button class="fbtn" onclick="filterMedia('destaques', this)">Destaques &amp; Perfil</button>
+              <button class="fbtn" onclick="filterMedia('imagem', this)">Posters</button>
+              <button class="fbtn" onclick="filterMedia('stories', this)">Stories</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-gold" onclick="exportApproved()">📤 Exportar Aprovados (JSON)</button>
+            </div>
+          </div>
+
+          <!-- GALERIA COMPACTA -->
+          <div class="compact-grid" id="media-grid"></div>
+
+          <!-- KITS ZIP PRONTOS -->
+          <div>
+            <h4 style="font-size:13.5px;margin-bottom:10px;color:var(--gold);">📦 Kits ZIP Prontos para Download</h4>
+            <div class="zip-grid">
+              <div class="zip-card">
+                <div><strong>Carrosséis Jan–Mar 2027</strong><span>carrosseis_GPF_jan-mar_2027.zip</span></div>
+                <a class="btn" href="materiais/carrosseis/carrosseis_GPF_jan-mar_2027.zip" download>⬇️ ZIP</a>
+              </div>
+              <div class="zip-card">
+                <div><strong>Fevereiro Meio Ambiente</strong><span>fevereiro_meio_ambiente_2027.zip</span></div>
+                <a class="btn" href="materiais/carrosseis/fevereiro_meio_ambiente_2027.zip" download>⬇️ ZIP</a>
+              </div>
+              <div class="zip-card">
+                <div><strong>Capas de Destaques IG</strong><span>capas_destaques_GPF.zip</span></div>
+                <a class="btn" href="materiais/destaques/capas_destaques_GPF.zip" download>⬇️ ZIP</a>
+              </div>
+              <div class="zip-card">
+                <div><strong>Stories dos Destaques</strong><span>stories_destaques_GPF.zip</span></div>
+                <a class="btn" href="materiais/destaques/stories_destaques_GPF.zip" download>⬇️ ZIP</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 6. PÁGINAS INTEGRADAS NO MESMO PAINEL (DOAR & HUB) -->
+    <section class="sec" id="paginas">
+      <div class="sec-head">
+        <div>
+          <h3>🌐 Páginas do Projeto (Integradas no Painel)</h3>
+          <div class="sec-sub">Alterne entre a Página Doar e o Hub de Projetos sem sair do dashboard</div>
+        </div>
+        <div class="filter-row">
+          <button class="fbtn active" onclick="switchEmbed('codigo/doar/page.html', this)">💛 Página Doar</button>
+          <button class="fbtn" onclick="switchEmbed('codigo/hub/index.html', this)">📂 Hub Projetos GPF</button>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">
+        <iframe id="embed-frame" src="codigo/doar/page.html" style="width:100%;height:680px;border:0;background:#fff;"></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal-bg" id="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="modal-title" style="font-size:14px;"></strong>
+        <button class="btn" onclick="closeModal()">✕ Fechar</button>
+      </div>
+      <div id="modal-media-wrap"></div>
+      <div class="modal-cap" id="modal-cap"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEC_KEY = 'gpf_decisions_v1';
+    const APP_KEY = 'gpf_approved_v1';
+    let allItems = [];
+    let currentFilter = 'all';
+
+    function loadDecisions() {
+      const saved = JSON.parse(localStorage.getItem(DEC_KEY) || '{}');
+      ['dec-token','dec-highlights','dec-aprovar','dec-ligar'].forEach(id => {
+        const el = document.getElementById(id);
+        const lbl = document.getElementById('lbl-' + id);
+        if (el) {
+          el.checked = !!saved[id];
+          lbl.classList.toggle('done', !!saved[id]);
+        }
+      });
+      updateDecisionCount();
+    }
+
+    function toggleDecision(id, val) {
+      const saved = JSON.parse(localStorage.getItem(DEC_KEY) || '{}');
+      saved[id] = val;
+      localStorage.setItem(DEC_KEY, JSON.stringify(saved));
+      document.getElementById('lbl-' + id).classList.toggle('done', val);
+      updateDecisionCount();
+    }
+
+    function updateDecisionCount() {
+      const saved = JSON.parse(localStorage.getItem(DEC_KEY) || '{}');
+      const remaining = ['dec-token','dec-highlights','dec-aprovar','dec-ligar'].filter(id => !saved[id]).length;
+      document.getElementById('nav-dec-cnt').textContent = remaining;
+    }
+
+    function getApproved() {
+      return JSON.parse(localStorage.getItem(APP_KEY) || '{}');
+    }
+
+    function toggleApprove(id) {
+      const app = getApproved();
+      app[id] = !app[id];
+      localStorage.setItem(APP_KEY, JSON.stringify(app));
+      renderMedia();
+    }
+
+    function filterMedia(type, btn) {
+      currentFilter = type;
+      document.querySelectorAll('#filter-row .fbtn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderMedia();
+    }
+
+    function renderMedia() {
+      const grid = document.getElementById('media-grid');
+      const app = getApproved();
+      const filtered = currentFilter === 'all' ? allItems : allItems.filter(i => i.tipo === currentFilter);
+      const approvedCount = allItems.filter(i => app[i.id]).length;
+      document.getElementById('kpi-approved').textContent = `${approvedCount} / ${allItems.length}`;
+      document.getElementById('side-approved').textContent = `${approvedCount}/${allItems.length}`;
+
+      grid.innerHTML = filtered.map(item => {
+        const isApp = !!app[item.id];
+        const mediaHtml = item.is_video
+          ? `<video src="${item.media}" ${item.poster ? `poster="${item.poster}"` : ''} muted playsinline preload="metadata"></video>`
+          : `<img src="${item.media}" alt="${item.title}" loading="lazy" />`;
+        return `
+          <div class="m-card ${isApp ? 'approved' : ''}">
+            <div class="m-media" onclick="openModal('${item.id}')">
+              ${mediaHtml}
+              <span class="m-tag">${item.tag}</span>
+            </div>
+            <div class="m-title">${item.title}</div>
+            <div class="m-sub">${item.sub}</div>
+            <div class="m-actions">
+              <button class="btn ${isApp ? 'btn-green' : ''}" onclick="toggleApprove('${item.id}')">
+                ${isApp ? '✅ Aprovado' : 'Aprovar'}
+              </button>
+              <button class="btn" onclick="openModal('${item.id}')">👁️ Ver</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openModal(id) {
+      const item = allItems.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-cap').textContent = item.caption || '';
+      document.getElementById('modal-media-wrap').innerHTML = item.is_video
+        ? `<video class="modal-media" src="${item.media}" controls autoplay playsinline></video>`
+        : `<img class="modal-media" src="${item.media}" alt="${item.title}" />`;
+      document.getElementById('modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+      document.getElementById('modal-media-wrap').innerHTML = '';
+    }
+
+    function exportApproved() {
+      const app = getApproved();
+      const selected = allItems.filter(i => app[i.id]);
+      const blob = new Blob([JSON.stringify(selected, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gpf_posts_aprovados.json';
+      a.click();
+    }
+
+    async function loadLiveStatus() {
+      try {
+        const res = await fetch('data/live_status.json?t=' + Date.now());
+        if (!res.ok) return;
+        const st = await res.json();
+        const hb = document.getElementById('live-heartbeat');
+        const pub = document.getElementById('kpi-pub');
+        if (st.publicacao_ativa === 'sim') {
+          hb.className = 'pill green';
+          hb.textContent = `🟢 LIVE • Publicador Supabase Ativo (${st.updated_at})`;
+          pub.textContent = 'ATIVO';
+          pub.style.color = 'var(--green)';
+        } else {
+          hb.className = 'pill gold';
+          hb.textContent = `🟡 STANDBY • Publicador desligado (falta IG_TOKEN) • ${st.updated_at}`;
+          pub.textContent = 'DESLIGADO';
+        }
+      } catch (e) {}
+    }
+
+    function switchEmbed(url, btn) {
+      document.getElementById('embed-frame').src = url;
+      btn.parentElement.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function renderPautas(pautas) {
+      const el = document.getElementById('pautas-grid');
+      if (!el) return;
+      el.innerHTML = (pautas || []).map((p, idx) => {
+        const vals = Object.values(p).filter(Boolean);
+        const title = p.titulo || p.pauta || p.tema || vals[0] || `Pauta ${idx + 1}`;
+        const desc = p.descricao || p.resumo || p.objetivo || vals.slice(1, 3).join(' • ') || '';
+        const tag = p.pilar || p.formato || 'Pauta';
+        return `
+          <div class="eng-card">
+            <div>
+              <h4>${title}</h4>
+              <p>${desc}</p>
+            </div>
+            <span class="pill blue">${tag}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function init() {
+      loadDecisions();
+      loadLiveStatus();
+      setInterval(loadLiveStatus, 60000);
+      try {
+        const res = await fetch('data/gpf_queue.json?t=' + Date.now());
+        const data = await res.json();
+        allItems = data.items || [];
+        renderMedia();
+        renderPautas(data.pautas || []);
+      } catch (e) {
+        document.getElementById('media-grid').innerHTML = '<div style="color:var(--muted);font-size:12px;">Abra via servidor local (ex: python3 -m http.server) para carregar os dados JSON.</div>';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "updated_at": "2026-12-28 14:02 BRT",
+  "autopilot_mode": "STANDBY_AGUARDANDO_IG_TOKEN",
+  "health": "STANDBY",
+  "publicacao_ativa": "nao",
+  "resposta_ativa": "nao",
+  "ig_token_configurado": false,
+  "materiais_prontos": 91,
+  "posts_calendario": 295,
+  "slides_carrosseis": 115,
+  "pending_human_tasks": [
+    "Adicionar segredo IG_TOKEN no Supabase (projeto ioujnmkicxbkpuithovu)",
+    "Aprovar os primeiros posts (Henrique) e mudar publicacao_ativa / resposta_ativa para 'sim'",
+    "Fixar os Destaques no @gpfshallon (Sobre Nós · Doar · Contato)"
+  ]
+}
