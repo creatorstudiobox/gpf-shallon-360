@@ -1,6 +1,44 @@
 {
   "items": [
     {
+      "id": "carrossel-post01",
+      "tipo": "carrossel",
+      "tag": "CARROSSEL 7 SLIDES",
+      "title": "Carrossel 01 — Jan/Mar 2027 (Interativo)",
+      "sub": "Use ‹ › para folhear os 7 slides • Feed 4:5",
+      "media": "materiais/carrosseis/preview/post01_slide1.jpg",
+      "slides": [
+        "materiais/carrosseis/preview/post01_slide1.jpg",
+        "materiais/carrosseis/preview/post01_slide2.jpg",
+        "materiais/carrosseis/preview/post01_slide3.jpg",
+        "materiais/carrosseis/preview/post01_slide4.jpg",
+        "materiais/carrosseis/preview/post01_slide5.jpg",
+        "materiais/carrosseis/preview/post01_slide6.jpg",
+        "materiais/carrosseis/preview/post01_slide7.jpg"
+      ],
+      "is_video": false,
+      "caption": "Esporte que transforma futuros em Aparecida de Goiânia. 💙💛 Comenta APOIO para receber o link do APOIA.se!"
+    },
+    {
+      "id": "carrossel-post02",
+      "tipo": "carrossel",
+      "tag": "CARROSSEL 7 SLIDES",
+      "title": "Carrossel 02 — Jan/Mar 2027 (Interativo)",
+      "sub": "Use ‹ › para folhear os 7 slides • Feed 4:5",
+      "media": "materiais/carrosseis/preview/post02_slide1.jpg",
+      "slides": [
+        "materiais/carrosseis/preview/post02_slide1.jpg",
+        "materiais/carrosseis/preview/post02_slide2.jpg",
+        "materiais/carrosseis/preview/post02_slide3.jpg",
+        "materiais/carrosseis/preview/post02_slide4.jpg",
+        "materiais/carrosseis/preview/post02_slide5.jpg",
+        "materiais/carrosseis/preview/post02_slide6.jpg",
+        "materiais/carrosseis/preview/post02_slide7.jpg"
+      ],
+      "is_video": false,
+      "caption": "Disciplina, saúde e valores dentro e fora de quadra. Comenta APOIO e faça parte do GPF Aparecida Shallon!"
+    },
+    {
       "id": "reel-xadrez-v2",
       "tipo": "reels",
       "tag": "REELS",
@@ -8,7 +46,8 @@
       "sub": "Vídeo MP4 pronto • @gpfshallon",
       "media": "materiais/reels/reel-torneio-xadrez-GPF-v2-web.mp4",
       "is_video": true,
-      "caption": "Disciplina, concentração e futuro no tabuleiro. 💙💛 Comenta APOIO para receber o link e fortalecer o GPF Aparecida Shallon!"
+      "caption": "Disciplina, concentração e futuro no tabuleiro. 💙💛 Comenta APOIO para receber o link e fortalecer o GPF Aparecida Shallon!",
+      "poster": "materiais/reels/reel-torneio-xadrez-capa.jpg"
     },
     {
       "id": "reel-cerrado-cinema",
@@ -93,7 +132,8 @@
       "sub": "Vídeo vertical 9:16 pronto",
       "media": "materiais/natal/stories-natal-GPF-animado-musica.mp4",
       "is_video": true,
-      "caption": "Stories animado de Natal para @gpfshallon com link do APOIA.se."
+      "caption": "Stories animado de Natal para @gpfshallon com link do APOIA.se.",
+      "poster": "materiais/natal/stories-natal-capa.jpg"
     },
     {
       "id": "perfil-oficial",
